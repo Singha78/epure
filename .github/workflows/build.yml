@@ -1,0 +1,62 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versions
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version
+
+      - name: Générer le projet Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compiler (sans signature)
+        run: |
+          set +e
+          xcodebuild \
+            -project Epure.xcodeproj \
+            -scheme Epure \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build > build.log 2>&1
+          status=$?
+          grep -E "error:|warning: .*(App|Shared|Widget)/" build.log | sort -u | head -80
+          tail -5 build.log
+          exit $status
+
+      - name: Signature ad hoc + IPA
+        run: |
+          APP="build/Build/Products/Release-iphoneos/Epure.app"
+          codesign -f -s - --entitlements Config/Widget.entitlements "$APP/PlugIns/EpureWidget.appex"
+          codesign -f -s - --entitlements Config/App.entitlements "$APP"
+          mkdir -p dist/Payload
+          cp -R "$APP" dist/Payload/
+          cd dist && zip -qry Epure.ipa Payload && ls -lh Epure.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Epure-ipa
+          path: dist/Epure.ipa
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
