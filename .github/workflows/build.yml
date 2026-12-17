@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-26
@@ -49,6 +52,46 @@ jobs:
           mkdir -p dist/Payload
           cp -R "$APP" dist/Payload/
           cd dist && zip -qry Epure.ipa Payload && ls -lh Epure.ipa
+
+      - name: Rapport de vérification
+        run: |
+          APP="build/Build/Products/Release-iphoneos/Epure.app"
+          {
+            echo "== Contenu du bundle"
+            find "$APP" -maxdepth 3 | sed "s#build/Build/Products/Release-iphoneos/##" | sort
+            echo; echo "== Info.plist (app)"
+            plutil -p "$APP/Info.plist"
+            echo; echo "== Info.plist (widget)"
+            plutil -p "$APP/PlugIns/EpureWidget.appex/Info.plist"
+            echo; echo "== Entitlements (app)"
+            codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - || echo "aucun"
+            echo; echo "== Entitlements (widget)"
+            codesign -d --entitlements - --xml "$APP/PlugIns/EpureWidget.appex" 2>/dev/null | plutil -p - || echo "aucun"
+            echo; echo "== App Intents"
+            ls -la "$APP/Metadata.appintents" || echo "ABSENT"
+            grep -o '"CheckAccessIntent"' "$APP/Metadata.appintents/extract.actionsdata" | head -1 || echo "intent introuvable"
+            echo; echo "== Avertissements du code"
+            grep -E "warning:" build.log | grep -E "/(App|Shared|Widget)/" | sed "s#.*/epure/##" | sort -u || true
+          } > report.txt 2>&1
+          cat report.txt
+
+      - name: Publier (release « latest » + branche ipa)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest dist/Epure.ipa \
+            --title "Épure — dernière version" \
+            --notes "IPA non signée, à installer avec Sideloadly. Compilée depuis ${GITHUB_SHA::7}." \
+            --target "$GITHUB_SHA" --latest
+          mkdir out
+          cp dist/Epure.ipa report.txt out/
+          gzip -c build.log > out/build.log.gz
+          cd out
+          git init -q -b ipa
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "IPA ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ipa
 
       - uses: actions/upload-artifact@v4
         with:
