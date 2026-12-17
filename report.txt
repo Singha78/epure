@@ -1,0 +1,147 @@
+== Contenu du bundle
+Epure.app
+Epure.app/_CodeSignature
+Epure.app/_CodeSignature/CodeResources
+Epure.app/AppIcon60x60@2x.png
+Epure.app/AppIcon76x76@2x~ipad.png
+Epure.app/Assets.car
+Epure.app/Epure
+Epure.app/Info.plist
+Epure.app/Metadata.appintents
+Epure.app/Metadata.appintents/extract.actionsdata
+Epure.app/Metadata.appintents/version.json
+Epure.app/PkgInfo
+Epure.app/PlugIns
+Epure.app/PlugIns/EpureWidget.appex
+Epure.app/PlugIns/EpureWidget.appex/_CodeSignature
+Epure.app/PlugIns/EpureWidget.appex/EpureWidget
+Epure.app/PlugIns/EpureWidget.appex/Info.plist
+
+== Info.plist (app)
+{
+  "BuildMachineOSBuild" => "25G342"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Épure"
+  "CFBundleExecutable" => "Epure"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIdentifier" => "app.epure.minimal"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Epure"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleURLTypes" => [
+    0 => {
+      "CFBundleURLName" => "app.epure.minimal"
+      "CFBundleURLSchemes" => [
+        0 => "epure"
+      ]
+    }
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "23F81a"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "23F81a"
+  "DTSDKName" => "iphoneos26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "ITSAppUsesNonExemptEncryption" => false
+  "MinimumOSVersion" => "26.0"
+  "NSPhotoLibraryAddUsageDescription" => "Épure enregistre dans Photos le fond d'écran que tu as créé."
+  "UIApplicationSceneManifest" => {
+    "UIApplicationSupportsMultipleScenes" => false
+  }
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UILaunchScreen" => {
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UIRequiresFullScreen" => true
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+}
+
+== Info.plist (widget)
+{
+  "BuildMachineOSBuild" => "25G342"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Épure"
+  "CFBundleExecutable" => "EpureWidget"
+  "CFBundleIdentifier" => "app.epure.minimal.widget"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "EpureWidget"
+  "CFBundlePackageType" => "XPC!"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "23F81a"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "23F81a"
+  "DTSDKName" => "iphoneos26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "MinimumOSVersion" => "26.0"
+  "NSExtension" => {
+    "NSExtensionPointIdentifier" => "com.apple.widgetkit-extension"
+  }
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+}
+
+== Entitlements (app)
+{
+  "com.apple.security.application-groups" => [
+    0 => "group.app.epure.minimal"
+  ]
+}
+
+== Entitlements (widget)
+{
+  "com.apple.security.application-groups" => [
+    0 => "group.app.epure.minimal"
+  ]
+}
+
+== App Intents
+total 16
+drwxr-xr-x   4 runner  staff   128 Dec 17 23:38 .
+drwxr-xr-x  11 runner  staff   352 Dec 17 23:38 ..
+-rw-r--r--   1 runner  staff  3274 Dec 17 23:38 extract.actionsdata
+-rw-r--r--   1 runner  staff    52 Dec 17 23:38 version.json
+"CheckAccessIntent"
+
+== Avertissements du code
